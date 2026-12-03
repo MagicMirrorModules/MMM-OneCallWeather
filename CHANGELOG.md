@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.8.0](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/compare/v3.7.0...v3.8.0) (2026-12-03)
+
+### Added
+
+* **config:** add module config schema ([cd4caf7](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/commit/cd4caf740a330dda10bfe193958d323211724ad6))
+
+### Chores
+
+* convert changelog config to mjs ([7e1ddcc](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/commit/7e1ddccac47568947f234f46b4c56ab6355a0727))
+* simplify eslint config ([4442a91](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/commit/4442a9139548b3879922acfda69d4c1ff473065f))
+* update devDependencies ([7af4497](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/commit/7af44970538d086cd4c6f00a8085d216efafb366))
+
+### Code Refactoring
+
+* adapt codebase to new linter rules ([a51ca7e](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/commit/a51ca7edcd74edd8894e8ee6cfd5cfd6d744ccad))
+
 ## [3.7.0](https://github.com/KristjanESPERANTO/MMM-OneCallWeather/compare/v3.6.2...v3.7.0) (2026-10-03)
 
 ### Added
