@@ -9,9 +9,10 @@ import stylistic from '@stylistic/eslint-plugin'
 export default defineConfig([
   { files: ['**/*.css'], languageOptions: { tolerant: true }, plugins: { css }, language: 'css/css', extends: ['css/recommended'], rules: { 'css/use-baseline': ['error', { available: 'newly' }] } },
   {
-    files: ['**/*.js'],
+    files: ['**/*.js', '**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: {
         ...globals.browser,
         ...globals.node,
@@ -23,17 +24,5 @@ export default defineConfig([
     },
     extends: [importX.recommended, js.configs.recommended, stylistic.configs.recommended],
   },
-  {
-    files: ['**/*.mjs'],
-    languageOptions: {
-      ecmaVersion: 'latest',
-      globals: {
-        ...globals.node,
-      },
-      sourceType: 'module',
-    },
-    extends: [importX.recommended, js.configs.recommended, stylistic.configs.recommended],
-  },
-  { files: ['demo.config.js'], rules: { 'prefer-const': 'off' } },
   { files: ['**/*.md'], plugins: { markdown }, extends: ['markdown/recommended'], language: 'markdown/gfm' },
 ])
