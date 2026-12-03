@@ -8,11 +8,28 @@ const texts = elements => elements.map(element => element.textContent)
 const nowSeconds = () => Math.floor(Date.now() / 1000)
 
 const day = (n, overrides = {}) => ({
-  dayOfWeek: `D${n}`, weatherIcon: '10d', minTemperature: '5.5', maxTemperature: '12', windSpeed: '7', windDirection: 180, rain: 0, snow: 0, ...overrides,
+  dayOfWeek: `D${n}`,
+  weatherIcon: '10d',
+  minTemperature: '5.5',
+  maxTemperature: '12',
+  windSpeed: '7',
+  windDirection: 180,
+  rain: 0,
+  snow: 0,
+  ...overrides,
 })
 
 const current = (overrides = {}) => ({
-  windSpeed: '12', windDirection: 135, humidity: 55, dailyRain: 1.26, temperature: '12.5', feelsLikeTemp: '11.2', weatherIcon: '01d', weatherDescription: 'broken clouds', alerts: [], ...overrides,
+  windSpeed: '12',
+  windDirection: 135,
+  humidity: 55,
+  dailyRain: 1.26,
+  temperature: '12.5',
+  feelsLikeTemp: '11.2',
+  weatherIcon: '01d',
+  weatherDescription: 'broken clouds',
+  alerts: [],
+  ...overrides,
 })
 
 const forecast = (days, config) => createInstance(config, { forecast: { days } })
@@ -76,7 +93,12 @@ describe('current weather block', () => {
 
 describe('weather alerts', () => {
   const alert = (overrides = {}) => ({
-    event: 'Heat Advisory', description: 'Hot\nDry', sender_name: 'DWD', start: nowSeconds() - 3600, end: nowSeconds() + 3600, ...overrides,
+    event: 'Heat Advisory',
+    description: 'Hot\nDry',
+    sender_name: 'DWD',
+    start: nowSeconds() - 3600,
+    end: nowSeconds() + 3600,
+    ...overrides,
   })
   const links = (alerts, config) => byClass(block(config, current({ alerts })), 'weather-alert-link')
 

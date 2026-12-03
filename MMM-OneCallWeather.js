@@ -52,9 +52,51 @@ Module.register('MMM-OneCallWeather', {
 
   getTranslations() {
     const languages = [
-      'en', 'af', 'ar', 'az', 'bg', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'eo', 'es', 'et', 'fi', 'fr', 'fy', 'gl', 'gu',
-      'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'ms-my', 'nb', 'nl', 'nn', 'pl', 'pt', 'pt-br', 'ro',
-      'ru', 'sk', 'sv', 'th', 'tr', 'uk', 'zh-cn', 'zh-tw',
+      'en',
+      'af',
+      'ar',
+      'az',
+      'bg',
+      'ca',
+      'cs',
+      'cy',
+      'da',
+      'de',
+      'el',
+      'eo',
+      'es',
+      'et',
+      'fi',
+      'fr',
+      'fy',
+      'gl',
+      'gu',
+      'he',
+      'hi',
+      'hr',
+      'hu',
+      'id',
+      'is',
+      'it',
+      'ja',
+      'ko',
+      'lt',
+      'ms-my',
+      'nb',
+      'nl',
+      'nn',
+      'pl',
+      'pt',
+      'pt-br',
+      'ro',
+      'ru',
+      'sk',
+      'sv',
+      'th',
+      'tr',
+      'uk',
+      'zh-cn',
+      'zh-tw',
     ]
     return Object.fromEntries(languages.map(language => [language, `translations/${language}.json`]))
   },
@@ -179,8 +221,7 @@ Module.register('MMM-OneCallWeather', {
       }
     }
 
-    return { current,
-      days }
+    return { current, days }
   },
 
   // Override dom generator.
@@ -539,12 +580,12 @@ Module.register('MMM-OneCallWeather', {
       const now = Date.now() / 1000
       const alertWindow = now + (this.config.showAlertsHours * 3600)
 
+      const isActiveInWindow = alert => alert?.event
+        && alert.start < alertWindow
+        && alert.end > now
+
       const validAlerts = currentWeather.alerts
-        .filter(alert =>
-          alert?.event
-          && alert.start < alertWindow // Starts within the configured time window
-          && alert.end > now, // Is still active (not expired)
-        )
+        .filter(isActiveInWindow)
         .map(alert => ({
           event: alert.event,
           description: alert.description,
