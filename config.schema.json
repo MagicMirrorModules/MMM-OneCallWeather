@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["latitude", "longitude", "apikey"],
+  "properties": {
+    "latitude": {
+      "description": "Latitude of the weather location",
+      "type": ["number", "string"],
+      "default": false
+    },
+    "longitude": {
+      "description": "Longitude of the weather location",
+      "type": ["number", "string"],
+      "default": false
+    },
+    "apikey": {
+      "type": "string",
+      "minLength": 1,
+      "default": "",
+      "description": "OpenWeatherMap API key"
+    },
+    "apiVersion": {
+      "type": "string",
+      "default": "3.0",
+      "description": "OpenWeatherMap One Call API version"
+    },
+    "units": {
+      "type": "string",
+      "enum": ["standard", "metric", "imperial", "kelvin"],
+      "description": "Temperature units; defaults to config.units"
+    },
+    "windUnits": {
+      "type": "string",
+      "enum": ["mph", "kmph", "ms", "knots"],
+      "default": "mph",
+      "description": "Wind speed units"
+    },
+    "showRainAmount": { "type": "boolean", "default": true },
+    "showSnowAmount": { "type": "boolean", "default": true },
+    "convertSnowToDepth": { "type": "boolean", "default": true },
+    "snowDensityFactor": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 2,
+      "default": 1,
+      "description": "Adjustment factor for snow depth calculation"
+    },
+    "showWind": { "type": "boolean", "default": true },
+    "showWindDirection": { "type": "boolean", "default": true },
+    "showWindDirectionAsArrow": { "type": "boolean", "default": false },
+    "showWindSpeedUnit": { "type": "boolean", "default": false },
+    "showHumidity": { "type": "boolean", "default": true },
+    "showCurrentRain": { "type": "boolean", "default": true },
+    "showFeelsLike": { "type": "boolean", "default": true },
+    "showDescription": { "type": "boolean", "default": true },
+    "useBeaufortInCurrent": { "type": "boolean", "default": false },
+    "initialLoadDelay": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 5000,
+      "default": 2500,
+      "description": "Initial API request delay in milliseconds"
+    },
+    "updateInterval": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 86400000,
+      "default": 600000,
+      "description": "Weather refresh interval in milliseconds"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "default": 1000,
+      "description": "DOM update animation speed in milliseconds"
+    },
+    "decimalSymbol": {
+      "type": "string",
+      "default": ".",
+      "description": "Decimal separator used for values"
+    },
+    "scale": {
+      "type": "boolean",
+      "default": false,
+      "description": "Append the temperature scale label"
+    },
+    "tableClass": {
+      "type": "string",
+      "enum": ["xsmall", "small", "medium", "large", "xlarge"],
+      "default": "small",
+      "description": "MagicMirror table size class"
+    },
+    "iconset": {
+      "type": "string",
+      "default": "4a",
+      "description": "Weather icon set directory"
+    },
+    "iconsetFormat": {
+      "type": "string",
+      "default": "png",
+      "description": "Weather icon file format"
+    },
+    "maxDailiesToShow": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 6,
+      "description": "Maximum number of forecast days"
+    },
+    "colored": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use blue and red tones for minimum and maximum temperatures"
+    },
+    "roundTemp": {
+      "type": "boolean",
+      "default": true,
+      "description": "Round temperatures to whole numbers"
+    },
+    "showCurrent": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the current weather section"
+    },
+    "showForecast": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the forecast section"
+    },
+    "showAlerts": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show weather alerts"
+    },
+    "showAlertsHours": {
+      "type": "number",
+      "minimum": 0,
+      "default": 12,
+      "description": "Alert time window in hours"
+    },
+    "forecastLayout": {
+      "type": "string",
+      "enum": ["columns", "rows"],
+      "default": "columns",
+      "description": "Forecast layout structure"
+    },
+    "arrangement": {
+      "type": "string",
+      "enum": ["vertical", "horizontal"],
+      "default": "vertical",
+      "description": "Position of forecast relative to current weather"
+    }
+  }
+}
